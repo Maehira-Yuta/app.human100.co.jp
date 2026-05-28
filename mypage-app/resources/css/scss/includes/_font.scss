@@ -1,0 +1,27 @@
+
+// 明朝体のmixin ================================
+@mixin ming() {
+font-family: "游明朝体", "Yu Mincho", YuMincho, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", 'Noto Serif JP', serif;
+// font-family: "Zen Old Mincho", serif;
+}
+@mixin ming_en() {
+font-family: "STIX Two Text", serif;
+}
+// ゴシック体のmixin ============================
+@mixin gothic() {
+	font-family: "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック体", "YuGothic", "ヒラギノ角ゴ ProN W3", "Hiragino Kaku Gothic ProN", "メイリオ", "Meiryo", "verdana", sans-serif;
+}
+// Google Fonts ============================
+@mixin noto_sans() {
+	font-family: 'Noto Sans JP', sans-serif;
+}
+@mixin noto_serif() {
+	font-family: 'Noto Serif JP', serif;
+}
+@mixin mont() {
+	font-family: "Montserrat", sans-serif;
+	letter-spacing: 0.1em;
+}
+@mixin comf() {
+	font-family: "Comfortaa", serif;
+}

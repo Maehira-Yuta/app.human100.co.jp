@@ -1,0 +1,235 @@
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 0.import ::::::::::::::::::::::::::::::::: */
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+@import 'includes/color';
+@import 'includes/reset';
+@import 'includes/font';
+
+/************************************************/
+/************** 1.Basic setteing ****************/
+/************************************************/
+//  1_1.font-setting                            //
+//  1_2.switching setting                       //
+//  1_3.selection setting                       //
+/************************************************/
+/************** 2.Basic setteing ****************/
+/************************************************/
+//  2_1.width setting                           //
+//  2_2.font-size setting                       //
+//  2_3.background-color setting                //
+//  2_4.color setting                           //
+//  2_5.line-height setting                     //
+//  2_6.letter-spacing setting                  //
+//  2_7.z-index setting                         //
+/************************************************/
+/*************** 3.WP setteing ******************/
+/************************************************/
+//  3_1.Alignments                              //
+/************************************************/
+
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 1.Basic setteing ::::::::::::::::::::::::: */
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+// ----------------------------------------------------------------------
+// 1_1.font-setting
+// ----------------------------------------------------------------------
+// size
+html,body {
+  font-feature-settings: "palt";
+  color: $gray-d;
+  @include noto_sans();
+  line-height: 1.8;
+	font-size: 16px;
+  @media screen and (min-width: 768px) and (max-width: 1280px) {
+    font-size: 1.6vw;
+  }
+  @media screen and (max-width:767px) {
+    font-size: 3.5vw;
+  }
+}
+// style
+.ming { @include ming(); }
+.ming-en { @include ming_en(); }
+.gothic { @include gothic();}
+.noto_sans { @include noto_sans();}
+.noto_serif { @include noto_serif();}
+.mont { @include mont();}
+.comf { @include comf();}
+// ----------------------------------------------------------------------
+// 1_2.switching setting
+// ----------------------------------------------------------------------
+.pc { display: block !important; }
+.sp { display: none !important; }
+.pc-inline { display: inline !important; }
+.sp-inline { display: none !important; }
+  @media screen and (max-width:767px) {
+    .pc { display: none !important; }
+    .sp { display: block !important; }
+    .pc-inline { display: none !important; }
+    .sp-inline { display: inline !important; }
+  }
+// ----------------------------------------------------------------------
+// 1_3.selection setting
+// ----------------------------------------------------------------------
+::selection {
+  background: rgba(0,151,136,0.7);
+  color: white;
+}
+::-moz-selection {
+  background: rgba(0,151,136,0.7);
+  color: white;
+}
+
+.op_bg{
+  transition: .3s;
+  &:hover{
+    opacity: .7;
+  }
+}
+
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 2.Style setteing ::::::::::::::::::::::::: */
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+// ----------------------------------------------------------------------
+// 2_1.width setting
+// ----------------------------------------------------------------------
+.w_10  {width: 10%  !important;}
+.w_20  {width: 20%  !important;}
+.w_30  {width: 30%  !important;}
+.w_40  {width: 40%  !important;}
+.w_50  {width: 50%  !important;}
+.w_60  {width: 60%  !important;}
+.w_70  {width: 70%  !important;}
+.w_80  {width: 80%  !important;}
+.w_90  {width: 90%  !important;}
+.w_100 {width: 100% !important;}
+// ----------------------------------------------------------------------
+// 2_2.font-size setting
+// ----------------------------------------------------------------------
+.font_06 {font-size: 0.6rem !important;}
+.font_07 {font-size: 0.7rem !important;}
+.font_08 {font-size: 0.8rem !important;}
+.font_09 {font-size: 0.9rem !important;}
+.font_10 {font-size: 1rem   !important;}
+.font_11 {font-size: 1.1rem !important;}
+.font_12 {font-size: 1.2rem !important;}
+.font_14 {font-size: 1.4rem !important;}
+.font_16 {font-size: 1.6rem !important;}
+.font_18 {font-size: 1.8rem !important;}
+.font_20 {font-size: 2rem   !important;}
+.font_22 {font-size: 2.2rem !important;}
+.font_25 {font-size: 2.5rem !important;}
+.font_30 {font-size: 3rem   !important;}
+.font_35 {font-size: 3.5rem !important;}
+.font_40 {font-size: 4rem   !important;}
+// ----------------------------------------------------------------------
+// 2_3.background-color setting
+// ----------------------------------------------------------------------
+.bg_main  {background-color: $mainColor !important;}
+.bg_sub  {background-color: $subColor !important;}
+.bg_white {background-color: $white  !important;}
+.bg_black {background-color: $black  !important;}
+.bg_gray  {background-color: $gray  !important;}
+.bg_yellow  {background-color: $yellow  !important;}
+.bg_blue  {background-color: $blue  !important;}
+.bg_pink  {background-color: $pink  !important;}
+.bg_green  {background-color: $green  !important;}
+.bg_green_op {background: rgba(0,165,109,0.6);}
+.bg_grade_green {background: linear-gradient(135deg, #c3f0b2, #38c6a0);}
+.bg_grade_green_lite {background: linear-gradient(to right, #f4f9fa, #eef9f5, #f5f9f1);}
+.bg_grade_green_pink {background: linear-gradient(135deg, #d95c8d, #4ca0d9);}
+// ----------------------------------------------------------------------
+// 2_4.color setting
+// ----------------------------------------------------------------------
+.t_main  {color: $mainColor !important;}
+.t_sub  {color: $subColor !important;}
+.t_white {color: $white !important;}
+.t_black {color: $black !important;}
+.t_gray {color: $gray !important;}
+.t_red {color: #f00 !important;}
+.t_yellow {color: $yellow !important;}
+.t_pink {color: $pink !important;}
+.t_blue {color: $blue !important;}
+.t_green {color: $mainColor !important;}
+// ----------------------------------------------------------------------
+// 2_5.line-height setting
+// ----------------------------------------------------------------------
+.lh_10 {line-height: 1   !important;}
+.lh_12 {line-height: 1.2 !important;}
+.lh_14 {line-height: 1.4 !important;}
+.lh_16 {line-height: 1.6 !important;}
+.lh_18 {line-height: 1.8 !important;}
+.lh_20 {line-height: 2   !important;}
+// ----------------------------------------------------------------------
+// 2_6.letter-spacing setting
+// ----------------------------------------------------------------------
+.ls_01 {letter-spacing: 0.1rem !important;}
+.ls_02 {letter-spacing: 0.2rem !important;}
+.ls_03 {letter-spacing: 0.3rem !important;}
+.ls_04 {letter-spacing: 0.4rem !important;}
+.ls_05 {letter-spacing: 0.5rem !important;}
+.ls_06 {letter-spacing: 0.6rem !important;}
+.ls_07 {letter-spacing: 0.7rem !important;}
+.ls_08 {letter-spacing: 0.8rem !important;}
+.ls_09 {letter-spacing: 0.9rem !important;}
+.ls_10 {letter-spacing: 1rem   !important;}
+// ----------------------------------------------------------------------
+// 2_7.z-index setting
+// ----------------------------------------------------------------------
+.zi_d1   {z-index: -1  !important;}
+.zi_0    {z-index: 0   !important;}
+.zi_u1   {z-index: 1   !important;}
+.zi_u2   {z-index: 2   !important;}
+.zi_u5   {z-index: 5   !important;}
+.zi_u10  {z-index: 10  !important;}
+.zi_u50  {z-index: 50  !important;}
+.zi_u100 {z-index: 100 !important;}
+.zi_u500 {z-index: 500 !important;}
+.zi_u999 {z-index: 999 !important;}
+
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 3.WP setteing :::::::::::::::::::::::::::: */
+/* ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: */
+// ----------------------------------------------------------------------
+// 3_1.Alignments
+// ----------------------------------------------------------------------
+.alignleft {
+  float: left;
+  margin-right: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media only screen and (max-width: 767px) {
+  .alignleft {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 1.5rem;
+  }
+}
+.alignright {
+  float: right;
+  margin-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media only screen and (max-width: 767px) {
+  .alignright {
+    width: 100%;
+    float: none;
+    margin-left: 0;
+    margin-bottom: 1.5rem;
+  }
+}
+.aligncenter {
+  clear: both;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+  margin-bottom: 1.5rem;
+}
+
+@media only screen and (max-width: 767px) {
+  .alignright {
+    width: 100%;
+  }
+}

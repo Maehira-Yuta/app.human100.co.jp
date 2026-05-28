@@ -1,0 +1,5 @@
+/* Bootstrap 5 */
+@import "bootstrap/dist/css/bootstrap.css";
+
+/* フロント用の共通CSSがあればここ */
+@import "./scss/common.scss";

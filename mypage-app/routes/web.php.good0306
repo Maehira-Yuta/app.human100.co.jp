@@ -1,0 +1,37 @@
+<?php
+use Illuminate\Support\Facades\Route;
+
+
+Route::get('/demo_user', function () { return view('demo_user.index'); });
+Route::get('/demo_user/intro', function () { return view('demo_user.intro'); });
+Route::get('/demo_user/welcome', function () { return view('demo_user.welcome'); });
+Route::get('/demo_user/forms', function () { return view('demo_user.forms'); });
+Route::get('/demo_user/first-entry', function () { return view('demo_user.first-entry'); });
+Route::get('/demo_user/job-detail', function () { return view('demo_user.job-detail'); });
+Route::get('/demo_user/message', function () { return view('demo_user/message'); });
+
+/*
+|--------------------------------------------------------------------------
+| First Entry
+|--------------------------------------------------------------------------
+*/
+use App\Http\Controllers\FirstEntryController;
+Route::prefix('first-entry')->group(function () {
+    Route::get('step/{step}', [FirstEntryController::class, 'show'])->whereNumber('step')->whereIn('step', range(1,17))->name('show');
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| After Login
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::prefix('demo_user')->group(function () {
+
+        Route::get('/mypage', function () { return view('demo_user.mypage'); })->name('demo_user.mypage');
+
+    });
+});
+
+require __DIR__.'/auth.php';

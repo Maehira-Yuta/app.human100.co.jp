@@ -1,0 +1,29 @@
+// メイン
+$mainColor:#009788;
+$mainColorRgba :rgba(0,151,136,1);
+$subColor: #FB8732;
+
+// モノトーン
+$white: #ffffff;
+$black: #000000;
+$gray: #EDEDEA;
+$gray-d: #313131;
+$gray-l: #E9E9E9;
+$gray-ll: #FAFAFA;
+
+$baige:#F3EEE8;
+$baige-d:#BDAA93;
+
+// カラー
+$yellow: #FFFA99;
+$blue: #1EAAE5;
+$pink: #E57373;
+$green: #E2EC99;
+
+$danger-border:#F1AEB5;
+$danger-background: rgba(248,215,218,0.45);
+
+a:hover{
+	// color: $mainColor;
+	opacity: 0.8;
+}

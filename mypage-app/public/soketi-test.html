@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Soketi Test</title>
+</head>
+<body>
+  <h1>Soketi Test</h1>
+
+  <script src="https://cdn.jsdelivr.net/npm/pusher-js@7.6.0/dist/web/pusher.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/laravel-echo/1.15.0/echo.iife.js"></script>
+
+  <script>
+	  Pusher.logToConsole = true;
+const pusher = new Pusher('pk_live_hwrqyrjx64', {
+  wsHost: '162.43.36.192',
+  wsPort: 6001,
+  forceTLS: false,
+  disableStats: true,
+  enabledTransports: ['ws'],
+  cluster: 'mt1',          // ← 残す（エラー回避用）
+  encrypted: false,
+});
+
+const echo = new Echo({
+  broadcaster: 'pusher',
+  client: pusher,           // ← Echoにpusherインスタンスを渡す
+});
+
+    echo.channel('test-channel')
+      .listen('TestEvent', (e) => {
+        console.log('受信:', e);
+        alert('受信: ' + e.message);
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+@import "@fortawesome/fontawesome-free/css/all.css";
+@import "admin-lte/dist/css/adminlte.css";
+
+body {
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .app-wrapper {
+        .app-header {
+            height: 55px;
+        }
+        .app-main {
+            padding: 0;
+            .app-content-header {
+                height: 50px;
+                padding: 0.6rem .5rem;
+                background-color: #0D1723;
+                h3 {
+                    color: #fff;
+                    font-size: 1.5rem;
+                }
+            }
+            .app-content {
+                flex: 1;
+                padding: 0;
+                .container-fluid {
+                    height: 100%;
+                    padding: 0;
+                    .admin-message-wrap {
+                        display: flex;
+                        height: inherit;
+                        .user-list {
+                            width: 280px;
+                            background-color: #0D1723;
+                            border-top: 1px solid rgba(255, 255, 255, 0.3);
+                            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                            .list-header {
+                                display: flex;
+                                gap: 10px;
+                                padding: 1rem;
+                                select {
+                                    flex: 1;
+                                }
+                            }
+                            .list-content {
+                                ul {
+                                    li {
+                                        border-top: 1px solid rgba(255, 255, 255, 0.3);
+                                        &:last-child {
+                                            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                                        }
+                                        &.active {
+                                            border-right: 10px solid #1a51b7;
+                                        }
+                                        a {
+                                            display: block;
+                                            padding: 1rem;
+                                            color: #fff;
+                                            text-decoration: none;
+                                            &:hover {
+                                                opacity: 0.9;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        .chat-container {
+                            flex: 1;
+                            position: relative;
+                            .chat-message {
+                                position:relative;
+                                width: 100%;
+                                height: calc(100vh - 295px);
+                                overflow: auto;
+                                padding: 1rem;
+                                .chat-row {
+                                    display: flex;
+                                    align-items: flex-end;
+                                    justify-content: flex-end;
+                                    margin-top: 1rem;
+                                    gap: 0.5rem;
+                                    &:first-child {
+                                        margin-top: 0;
+                                    }
+                                    >span {
+                                        color: #b4b3b4;
+                                        font-size: .8rem;
+                                    }
+                                    .chat-text {
+                                        padding: .3rem .8rem;
+                                        background-color: #e9e9e9;
+                                        border-radius: .5rem;
+                                        line-height: 1.5;
+                                    }
+                                    &.msg-user {
+                                        flex-direction: row-reverse;
+                                        &.message-enter{
+                                            animation:messageEnter .18s ease;
+                                        }
+
+                                        @keyframes messageEnter{
+                                            from{
+                                                opacity:0;
+                                                transform:translateY(8px);
+                                            }
+                                            to{
+                                                opacity:1;
+                                                transform:none;
+                                            }
+                                        }
+                                        .chat-text {
+                                            background-color: #fff;
+                                            border: 1px solid #e9e9e9;
+                                        }
+                                    }
+                                    &.msg-admin {
+                                        
+                                        .chat-text {
+                                            
+                                        }
+                                    }
+                                }
+                            }
+                            .new-message-indicator{
+                                position:absolute;
+                                left:50%;
+                                bottom:90px;
+                                transform:translateX(-50%);
+                                background:#007bff;
+                                color:#fff;
+                                padding:8px 14px;
+                                border-radius:999px;
+                                font-size:13px;
+                                cursor:pointer;
+                                display:none;
+                                z-index:100;
+                                box-shadow:0 4px 12px rgba(0,0,0,.15);
+                                &.show {
+                                    display:block;
+                                }
+                            }
+
+                            .chat-file-box {
+                                margin-top: 6px;
+                            }
+
+                            .chat-file-preview {
+                                width: 160px;
+                                max-height: 120px;
+                                border-radius: 8px;
+                                overflow: hidden;
+                                background: #f5f5f5;
+                                cursor: pointer;
+                                border: 1px solid #ddd;
+                            }
+
+                            .chat-file-preview img {
+                                width: 100%;
+                                height: 100%;
+                                max-height: 120px;
+                                object-fit: cover;
+                                display: block;
+                            }
+
+                            .chat-file-preview-pdf {
+                                width: 160px;
+                                height: 120px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                background: #f1f3f5;
+                                font-size: 32px;
+                            }
+
+                            .chat-file-name {
+                                margin-top: 4px;
+                                font-size: 12px;
+                                color: #555;
+                                word-break: break-all;
+                            }
+
+                            .chat-file-modal {
+                                display: none;
+                                position: fixed;
+                                inset: 0;
+                                z-index: 10000;
+                            }
+
+                            .chat-file-modal.active {
+                                display: block;
+                            }
+
+                            .chat-file-modal-bg {
+                                position: absolute;
+                                inset: 0;
+                                background: rgba(0,0,0,0.75);
+                            }
+
+                            .chat-file-modal-content {
+                                position: absolute;
+                                top: 50%;
+                                left: 50%;
+                                max-width: 90vw;
+                                max-height: 90vh;
+                                transform: translate(-50%, -50%);
+                                background: #fff;
+                                border-radius: 10px;
+                                padding: 16px;
+                            }
+
+                            .chat-file-modal-close {
+                                position: absolute;
+                                top: -14px;
+                                right: -14px;
+                                width: 32px;
+                                height: 32px;
+                                border: none;
+                                border-radius: 50%;
+                                background: #fff;
+                                font-size: 22px;
+                                cursor: pointer;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                font-weight: bold;
+                            }
+
+                            #chat-file-modal-body img {
+                                max-width: 85vw;
+                                max-height: 85vh;
+                                display: block;
+                            }
+
+                            #chat-file-modal-body iframe,
+                            #chat-file-modal-body embed {
+                                width: 80vw;
+                                height: 80vh;
+                                border: none;
+                            }
+                            .chat-message-input {
+                                position: absolute;
+                                bottom: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 150px;
+                                padding: 0.5rem;
+                                background-color: #0D1723;
+                                border-left: 1px solid rgba(255, 255, 255, 0.3);
+                                border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                                form {
+                                    height: 100%;
+                                    .input-group {
+                                        height: inherit;
+                                        flex-direction: column;
+                                        textarea {
+                                            width: 100%;
+                                            flex: 1;
+                                            border-radius: 5px;
+                                        }
+                                        .input-group-append {
+                                            display: flex;
+                                            justify-content: space-between;
+                                            align-items: center;
+                                            margin-top: 5px;
+                                            .icon-group {
+                                                .icon-btn {
+                                                    svg {
+                                                        fill: #fff;
+                                                        width: 22px;
+                                                        height: 22px;
+                                                        cursor: pointer;
+                                                    }
+                                                }
+                                            }
+                                            button {
+                                                height: 100%;
+                                                padding: 2px 12px;
+                                                border-radius: 2px;
+                                                border: 1px solid rgb(26, 81, 183);
+                                                background-color: rgb(26, 81, 183);
+                                            }
+                                        }
+
+                                        .file-drop-mask {
+                                            position: fixed;
+                                            inset: 0;
+                                            background: rgba(0, 0, 0, 0.45);
+                                            z-index: 9999;
+                                            display: none;
+                                            align-items: center;
+                                            justify-content: center;
+                                            pointer-events: none;
+
+                                            &.active {
+                                                display: flex;
+                                            }
+
+                                            .drop-plus {
+                                                width: 96px;
+                                                height: 96px;
+                                                border-radius: 50%;
+                                                background: #fff;
+                                                color: #333;
+                                                font-size: 64px;
+                                                line-height: 88px;
+                                                text-align: center;
+                                                font-weight: bold;
+                                            }
+                                        }
+
+                                        .attached-file-area {
+                                            margin-top: 6px;
+                                            font-size: 13px;
+                                        }
+
+                                        .attached-file-name {
+                                            display: inline-block;
+                                            position: relative;
+                                            padding: 4px 10px;
+                                            border-radius: 999px;
+                                            background: #f1f3f5;
+                                            color: #333;
+                                            cursor: pointer;
+                                        }
+
+                                        .attached-file-remove {
+                                            margin-left: 8px;
+                                            color: #999;
+                                            cursor: pointer;
+                                        }
+
+                                        .file-preview {
+                                            display: none;
+                                            position: absolute;
+                                            bottom: 130%;
+                                            left: 0;
+                                            width: 220px;
+                                            max-height: 220px;
+                                            padding: 8px;
+                                            background: #fff;
+                                            border: 1px solid #ddd;
+                                            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+                                            border-radius: 8px;
+                                            z-index: 10000;
+                                        }
+
+                                        .attached-file-name:hover .file-preview {
+                                            display: block;
+                                        }
+
+                                        .file-preview img {
+                                            max-width: 100%;
+                                            max-height: 180px;
+                                            display: block;
+                                        }
+
+                                        .file-preview iframe {
+                                            width: 200px;
+                                            height: 180px;
+                                            border: none;
+                                        }
+
+                                        .file-preview-text {
+                                            color: #666;
+                                            font-size: 12px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .app-footer {
+            display: flex;
+            justify-content: flex-end;
+            height: 40px;
+            min-height: auto;
+            padding: 0.7rem;
+            color: #fff;
+            border: none;
+            background-color: #0D1723;
+            strong {
+                font-size: 0.7rem;
+            }
+        }
+    }
+}
