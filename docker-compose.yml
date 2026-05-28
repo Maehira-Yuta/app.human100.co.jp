@@ -1,0 +1,4 @@
+services:
+  app:
+    image: alpine:latest
+    command: ["sh", "-c", "echo 'AI_TEAM_CORE docker template. Replace with project-specific services.'"]

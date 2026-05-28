@@ -1,0 +1,16 @@
+name: deploy-template
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Safety notice
+        run: |
+          echo "This is a template."
+          echo "Add project-specific deploy steps after confirming requirements."
